@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Touchline Football Match Center</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="a11y-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="app-shell" id="app-shell">
+    <header class="topbar" role="banner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">TL</div>
+        <div>
+          <div class="brand-title">TOUCHLINE MATCH CENTER</div>
+          <div class="brand-sub">
+            <span id="topbar-venue">Touchline Grand Bowl</span>
+            <span class="sync-pill" id="topbar-sync-pill"><span class="sync-dot"></span><span id="topbar-sync-label">Local Multi-Screen Sync</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-sm" id="btn-top-walkout">Walkout</button>
+        <button class="btn btn-sm" id="btn-top-scoreboard">2nd Screen</button>
+        <button class="btn btn-sm" id="btn-top-projector">Projector View</button>
+        <button class="btn btn-sm btn-primary" id="btn-toggle-console" aria-expanded="true">Hide Console</button>
+      </div>
+    </header>
+
+    <main class="workspace" id="workspace">
+      <section class="stage-container" aria-label="3D Stadium Broadcast View">
+        <canvas id="stadium-canvas"></canvas>
+
+        <div id="hud-scorebug" class="scorebug pos-top-left"></div>
+        <div id="hud-camera-bar" class="camera-bar" role="group" aria-label="Broadcast Camera Angles"></div>
+        <div id="hud-zone-tooltip" class="zone-tooltip" hidden></div>
+        <div id="hud-chant-banner" class="chant-banner" hidden></div>
+        <div id="hud-tactical-overlay" class="tactical-stage-overlay" hidden></div>
+        <div id="hud-overlay" class="broadcast-overlay" hidden></div>
+
+        <div class="hud-bottom">
+          <div id="hud-commentary" class="commentary-card" aria-live="polite"></div>
+          <div id="hud-reactions" class="reaction-dock" role="group" aria-label="Supporter Quick Reactions"></div>
+        </div>
+      </section>
+
+      <aside class="studio-drawer" id="studio-drawer" aria-label="Match Operator Studio">
+        <nav class="drawer-tabs" role="tablist" aria-label="Studio Sections">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="operator">Operator</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="setup">Match Setup</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="stadium">Stadium &amp; FX</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tactics">Squads &amp; Tactics</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tournament">Tourney &amp; Share</button>
+        </nav>
+        <div class="drawer-body" id="drawer-body"></div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="modal-root" class="modal-backdrop" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="row-between" style="margin-bottom:.75rem">
+        <h2 id="modal-title" style="margin:0;font-size:1.05rem"></h2>
+        <button class="btn btn-sm" id="modal-close" aria-label="Close dialog">✕</button>
+      </div>
+      <div id="modal-body"></div>
+      <div style="display:flex;justify-content:flex-end;gap:.5rem;margin-top:1rem">
+        <button class="btn" id="modal-cancel">Cancel</button>
+        <button class="btn btn-primary" id="modal-confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="print-report" aria-label="Printable Match Report"></section>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
